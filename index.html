@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#180e10"><meta name="description" content="542宿舍，凌晨03:17。一个雨夜，一桩怪谈，一位拒绝认罪的室友。"><title>542 · 老芬怪谈</title><link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="src/horror.css"></head>
+<body><main id="game">
+<div id="room"><img id="scene" src="assets/room.png" alt="雨夜宿舍与格纹床铺"><canvas id="rain"></canvas><div id="catMotion"><img id="realCat" src="assets/laofen.png" alt="老芬本猫，蓝白卡通背心黄色滚边"></div><div id="eyes"><i></i><i></i></div><div id="paw"></div><div id="hatOn"></div><div id="chew"></div></div>
+<canvas id="curtain" aria-label="床帘，按住向右拉开"></canvas>
+<div id="search" hidden><div id="desk"><div class="deskTop"></div><div id="drawer" class="interact" role="button" aria-label="向下拉开抽屉"><span class="handle"></span></div><button id="snack" class="item snack" aria-label="收集零食">猫<br>条</button></div><div id="books" class="interact" role="button" aria-label="向左移开书本"><span>宿舍生存指南</span></div><button id="toy" class="item toy" aria-label="收集逗猫棒"><span></span></button><div id="cabinet"><button id="hat" class="item hat" aria-label="收集南瓜帽">♧</button><div id="cabDoor" class="interact" role="button" aria-label="向左推开柜门"><span></span></div></div></div>
+<button id="note" aria-label="查看委托">室友<br>留条</button>
+<div id="doorframe"><div id="door"><div class="doorInset"></div><div class="number">542</div><div id="doorhandle" class="interact" role="button" aria-label="按住门把向左推门"><i></i></div><div class="scratches"></div></div></div>
+<div class="vignette"></div><header><span>542<span class="headerline">老芬怪谈</span></span><button id="sound" aria-label="切换声音">声音 · 关</button></header>
+<div id="chapter">凌晨 03:17 · 暴雨</div><div id="subtitle" aria-live="polite"></div><div id="hint"></div>
+<nav id="inventory" hidden aria-label="随身物品"><button data-item="snack" disabled><span>▱</span>零食</button><button data-item="hat" disabled><span>♧</span>帽子</button><button data-item="toy" disabled><span>〰</span>玩具</button></nav>
+<div id="dragItem" hidden></div><button id="help" hidden>线索</button>
+<section id="intro"><div class="time">03:17</div><p>最后一条消息来自陈尹琛</p><blockquote>“我今晚不在 542。<br>听到声音……别开门。”</blockquote><h1>老芬怪谈</h1><p class="introcopy">门后，有东西醒着。</p><button id="start" class="primary">推开那扇门</button><small>戴上耳机 · 竖屏探索 · 虚构宿舍故事</small></section>
+<dialog id="paper"><small>542 宿舍 · 紧急委托</small><h2>替我找点东西。</h2><p>抽屉里的夜宵，柜子里的帽子，<br>还有被书压住的玩具。</p><p>找齐之后，送到床上来。<br>我才告诉你，陈尹琛去了哪里。</p><p class="signature">—— 一位不愿透露姓名的室友 🐾</p><button id="closeNote" class="primary">收好委托 · 开始搜寻</button></dialog>
+<section id="ending" hidden><small>542 异常事件调查报告</small><h2>陈尹琛<br>就是老芬！</h2><p>门后的怪响，是偷吃。<br>床帘的异动，是翻身。<br>至于失踪的室友……一直在床上。</p><div class="verdict">案件已结 · 嫌疑猫拒绝认罪</div><button id="again" class="primary">再查一次</button><button id="share">分享这桩怪谈</button><p id="shareTip"></p></section>
+</main><script src="src/score.js"></script><script src="src/game.js"></script><script src="src/story.js"></script></body></html>
+
+
