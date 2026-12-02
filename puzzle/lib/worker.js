@@ -1,2 +1,1 @@
-importScripts('engine.js');self.onmessage=e=>{try{self.postMessage(CatPuzzle.make(e.data.seed,e.data.n))}catch(err){self.postMessage({error:true})}};
-
+importScripts('engine.js?v=20261202-touchfix');self.onmessage=e=>{try{self.postMessage(CatPuzzle.generate(e.data.seed,e.data.n,e.data.stage))}catch(err){self.postMessage({error:true})}};

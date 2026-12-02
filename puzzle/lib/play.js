@@ -11,13 +11,19 @@ class Round{
  pack(){return{marks:this.marks,mistakes:this.mistakes,hintUsed:this.hintUsed}}
 }
 class Taps{
- constructor(single,double,schedule=setTimeout,cancel=clearTimeout){this.single=single;this.double=double;this.schedule=schedule;this.cancel=cancel;this.pending=null}
+ constructor(single,double,schedule=(fn,ms)=>setTimeout(fn,ms),cancel=id=>clearTimeout(id)){this.single=single;this.double=double;this.schedule=schedule;this.cancel=cancel;this.pending=null}
  tap(i,t){if(this.pending&&this.pending.i===i&&t-this.pending.t<=330){this.cancel(this.pending.timer);this.pending=null;this.double(i);return}this.flush();const p={i,t};p.timer=this.schedule(()=>{if(this.pending===p){this.pending=null;this.single(i)}},330);this.pending=p}
  flush(){if(this.pending){this.cancel(this.pending.timer);const i=this.pending.i;this.pending=null;this.single(i)}}
  reset(){if(this.pending)this.cancel(this.pending.timer);this.pending=null}
 }
-function bind(el,single,double){const taps=new Taps(single,double);let down=null;const index=e=>{const node=e.target.closest('[data-index]');return node&&el.contains(node)?Number(node.dataset.index):null};el.addEventListener('pointerdown',e=>{if(e.isPrimary===false||e.button>0)return;const i=index(e);if(i!==null)down={i,x:e.clientX,y:e.clientY,id:e.pointerId,moved:false}});el.addEventListener('pointermove',e=>{if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>12)down.moved=true});el.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const d=down;down=null;if(!d.moved&&index(e)===d.i){e.preventDefault();taps.tap(d.i,performance.now())}});el.addEventListener('pointercancel',()=>{down=null;taps.reset()});el.addEventListener('dblclick',e=>e.preventDefault());el.addEventListener('keydown',e=>{const i=index(e);if(i===null)return;if(e.key==='Enter'){e.preventDefault();taps.reset();double(i)}else if(e.key===' '){e.preventDefault();taps.reset();single(i)}});return taps}
+function bind(el,single,double,paint=single){
+const taps=new Taps(single,double);let down=null,lastPointer=-Infinity;const index=e=>{const node=e.target?.closest('[data-index]');return node&&el.contains(node)?Number(node.dataset.index):null};
+function line(x,y){const d=down,dist=Math.hypot(x-d.lx,y-d.ly),steps=Math.max(1,Math.ceil(dist/6));for(let k=0;k<=steps;k++){const node=document.elementFromPoint(d.lx+(x-d.lx)*k/steps,d.ly+(y-d.ly)*k/steps),i=index({target:node});if(i!==null&&!d.seen.has(i)){d.seen.add(i);paint(i)}}d.lx=x;d.ly=y}
+el.addEventListener('pointerdown',e=>{if(e.isPrimary===false||e.button>0)return;const i=index(e);if(i===null)return;down={i,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,id:e.pointerId,t:performance.now(),moved:false,seen:new Set()};el.setPointerCapture?.(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(!down||down.id!==e.pointerId)return;if(!down.moved&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>10){down.moved=true;taps.reset()}if(down.moved){e.preventDefault();line(e.clientX,e.clientY)}});
+el.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const d=down;lastPointer=performance.now();if(d.moved)line(e.clientX,e.clientY);down=null;el.releasePointerCapture?.(e.pointerId);if(!d.moved&&lastPointer-d.t<500){e.preventDefault();taps.tap(d.i,lastPointer)}});
+el.addEventListener('pointercancel',()=>{down=null;taps.reset()});el.addEventListener('dblclick',e=>e.preventDefault());el.addEventListener('click',e=>{if(e.detail===0&&performance.now()-lastPointer>500){const i=index(e);if(i!==null)taps.tap(i,performance.now())}});
+el.addEventListener('keydown',e=>{const i=index(e);if(i===null)return;if(e.key==='Enter'){e.preventDefault();taps.reset();double(i)}else if(e.key===' '){e.preventDefault();taps.reset();single(i)}});document.addEventListener('visibilitychange',()=>{if(document.hidden){down=null;taps.reset()}});return taps}
 const api={Round,Taps,bind};if(typeof module!=='undefined')module.exports=api;else root.CatPlay=api;
 })(typeof window!=='undefined'?window:globalThis);
-
 
